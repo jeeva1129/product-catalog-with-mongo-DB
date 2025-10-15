@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Catalog</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    #product-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      padding: 0;
+      list-style: none;
+    }
+    .product {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 200px;
+      padding: 15px;
+      box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+      transition: box-shadow 0.3s ease;
+    }
+    .product:hover {
+      box-shadow: 0 5px 15px rgb(0 0 0 / 0.2);
+    }
+    .product img {
+      max-width: 100%;
+      border-radius: 5px;
+    }
+    .product h3 {
+      margin: 10px 0 5px;
+      font-size: 1.1em;
+    }
+    .product p {
+      margin: 5px 0;
+      color: #555;
+    }
+    .price {
+      color: #e91e63;
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Product Catalog</h1>
+  <ul id="product-list"></ul>
+
+  <script>
+    // Sample products data (later you can fetch from MongoDB backend)
+    const products = [
+      {
+        id: 1,
+        name: "Wireless Headphones",
+        description: "High-quality wireless headphones with noise cancellation.",
+        price: 99.99,
+        image: "https://via.placeholder.com/200?text=Headphones"
+      },
+      {
+        id: 2,
+        name: "Smart Watch",
+        description: "Track your fitness and notifications on the go.",
+        price: 149.99,
+        image: "https://via.placeholder.com/200?text=Smart+Watch"
+      },
+      {
+        id: 3,
+        name: "Gaming Mouse",
+        description: "Ergonomic mouse with customizable buttons.",
+        price: 49.99,
+        image: "https://via.placeholder.com/200?text=Gaming+Mouse"
+      }
+    ];
+
+    const productList = document.getElementById('product-list');
+
+    function displayProducts(products) {
+      productList.innerHTML = '';
+      products.forEach(product => {
+        const li = document.createElement('li');
+        li.classList.add('product');
+        li.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" />
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+          <div class="price">$${product.price.toFixed(2)}</div>
+        `;
+        productList.appendChild(li);
+      });
+    }
+
+    // Initially display products
+    displayProducts(products);
+  </script>
+
+</body>
+</html>
